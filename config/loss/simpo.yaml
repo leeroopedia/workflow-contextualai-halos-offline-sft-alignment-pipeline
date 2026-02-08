@@ -1,0 +1,11 @@
+# Simple Preference Optimization (Meng et al., 2024)
+
+# Temperature parameter controlling saturation
+beta: 10.0
+
+# Margin hyperparameter (as ratio to beta)
+gamma_beta_ratio: 0.3
+
+trainer: SimPOTrainer
+dataloader: PairedPreferenceDataLoader
+sync_reference: false

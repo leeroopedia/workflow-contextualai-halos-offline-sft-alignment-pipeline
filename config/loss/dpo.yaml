@@ -1,0 +1,5 @@
+# Direct Preference Optimization (Rafailov et al., 2023)
+beta: 0.1
+trainer: DPOTrainer
+dataloader: PairedPreferenceDataLoader
+sync_reference: false

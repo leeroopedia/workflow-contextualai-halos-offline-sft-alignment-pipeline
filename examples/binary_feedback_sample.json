@@ -1,0 +1,34 @@
+[
+  {
+    "prompt": [{"role": "user", "content": "What is the capital of France?"}],
+    "output": [{"role": "assistant", "content": "The capital of France is Paris. It is the largest city in France and serves as the country's political, economic, and cultural center."}],
+    "label": 1,
+    "reward": 0.95,
+    "type": "binary_feedback",
+    "split": "train"
+  },
+  {
+    "prompt": [{"role": "user", "content": "What is the capital of France?"}],
+    "output": [{"role": "assistant", "content": "I think France is in Europe."}],
+    "label": 0,
+    "reward": -0.81,
+    "type": "binary_feedback",
+    "split": "train"
+  },
+  {
+    "prompt": [{"role": "user", "content": "Explain photosynthesis in simple terms."}],
+    "output": [{"role": "assistant", "content": "Photosynthesis is how plants make food using sunlight. Plants take in carbon dioxide from the air and water from the soil. Using energy from sunlight, they convert these into glucose (sugar) and oxygen. The glucose gives plants energy to grow, and the oxygen is released into the air for us to breathe."}],
+    "label": 1,
+    "reward": 0.88,
+    "type": "binary_feedback",
+    "split": "train"
+  },
+  {
+    "prompt": [{"role": "user", "content": "Explain photosynthesis in simple terms."}],
+    "output": [{"role": "assistant", "content": "Photosynthesis involves the Calvin cycle and light-dependent reactions in thylakoid membranes where photosystem II and I facilitate electron transport chains."}],
+    "label": 0,
+    "reward": -0.45,
+    "type": "binary_feedback",
+    "split": "train"
+  }
+]

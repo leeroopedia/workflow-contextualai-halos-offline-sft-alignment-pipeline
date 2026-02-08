@@ -1,0 +1,11 @@
+# Conservative DPO (Mitchell, 2023)
+
+# Temperature parameter; lower values = less reliance on reference model
+beta: 0.1
+
+# Proportion of preferences assumed to have the wrong label
+epsilon: 0.2
+
+trainer: CDPOTrainer
+dataloader: PairedPreferenceDataLoader
+sync_reference: false

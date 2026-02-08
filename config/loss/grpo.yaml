@@ -1,0 +1,14 @@
+# Group Relative Policy Optimization (Shao et al., 2024)
+
+# Weight placed on the KL penalty
+beta: 0.01
+
+# Clipping range for the probability ratio
+epsilon: 0.01
+
+# Whether to use sequence-level rewards
+sequence_level: true
+
+trainer: GRPOTrainer
+dataloader: GroupUnpairedPreferenceDataLoader
+sync_reference: false

@@ -1,0 +1,39 @@
+# Base model configuration
+# All model-specific configs (llama, mistral, etc.) inherit from this.
+
+name_or_path: ???                    # Required: HuggingFace model ID or local path
+load_from: null                      # Path to load pretrained weights (e.g., SFT checkpoint)
+from_checkpoint: null                # Path to resume optimizer/scheduler state
+
+# --- Precision ---
+policy_dtype: bfloat16
+reference_dtype: bfloat16
+
+# --- Sequence lengths ---
+max_length: 1250                     # Max total tokens (prompt + response)
+max_prompt_length: 625               # Max prompt tokens (truncated from left if exceeded)
+
+# --- Batching ---
+batch_size: 32                       # Effective batch size per device
+gradient_accumulation_steps: 1
+eval_batch_size: 32
+
+# --- Training ---
+max_grad_norm: 1.0
+activation_checkpointing: true       # Gradient checkpointing to save memory
+attn_implementation: eager            # 'eager', 'flash_attention_2', or 'sdpa'
+
+# --- PEFT / LoRA ---
+use_peft: false
+peft:
+  lora_r: 64
+  lora_alpha: 256
+  lora_dropout: 0.05
+  target_modules: "all-linear"
+
+# --- Reward model (for PPO) ---
+reward:
+  path: null
+  model_class: AutoModelForBradleyTerry
+  dtype: float32
+  attn_implementation: flash_attention_2

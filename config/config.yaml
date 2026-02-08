@@ -1,0 +1,57 @@
+# Main configuration for HALOs Offline SFT + Alignment Pipeline
+# Uses Hydra for hierarchical config composition.
+#
+# Usage:
+#   python scripts/train.py loss=sft model=llama datasets=[ultrabin] exp_name=my_sft
+#   python scripts/train.py loss=dpo model=llama datasets=[ultrabin] exp_name=my_dpo model.load_from=/path/to/sft
+
+defaults:
+  - model: base_model
+  - loss: sft
+  - _self_
+
+# --- Experiment ---
+exp_name: ???                     # Required: experiment name (used for output dir and wandb)
+seed: 1
+
+# --- Datasets ---
+train_datasets: ???               # Required: list of dataset names, e.g., [ultrabin, hh]
+test_datasets: ???                # Required: list of eval dataset names
+
+# --- Training ---
+lr: 5e-6
+n_epochs: 1
+eval_every: 1024                  # Evaluate every N gradient steps
+log_every: 10                     # Log metrics every N gradient steps
+warmup: 0.10                      # Fraction of total steps for LR warmup
+max_steps: null                   # Optional: stop after N steps (null = full epochs)
+
+# --- Optimizer ---
+optimizer: AdamW
+weight_decay: 0.01
+beta1: 0.9
+beta2: 0.999
+eps: 1e-8
+
+# --- Reference model ---
+cache_reference_logprobs: false   # If true, precompute ref logprobs and free ref model
+
+# --- Humanline (prospect theory clipping) ---
+humanline: false
+log_epsilon_P: -1.0
+log_epsilon_R: 1.5
+
+# --- Data balance ---
+frac_unique_desirable: 1.0
+frac_unique_undesirable: 1.0
+
+# --- Output ---
+cache_dir: outputs                # Base directory for checkpoints
+intermediate_checkpoints: false   # Save intermediate checkpoints during training
+
+# --- Weights & Biases ---
+wandb:
+  enabled: true
+  project: halos
+  entity: null
+  tags: []

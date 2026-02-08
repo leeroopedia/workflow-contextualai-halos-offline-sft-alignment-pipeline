@@ -1,0 +1,7 @@
+# Kahneman-Tversky Optimization (Ethayarajh et al., 2024)
+beta: 0.1
+trainer: KTOTrainer
+dataloader: UnpairedPreferenceDataLoader
+desirable_weight: 1.0
+undesirable_weight: 1.0
+sync_reference: false

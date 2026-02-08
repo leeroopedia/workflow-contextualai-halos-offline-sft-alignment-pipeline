@@ -1,0 +1,31 @@
+# Example experiment: SFT + DPO alignment for Llama-3-8B
+#
+# This file shows how to configure a full pipeline run.
+# It is NOT used directly — instead, use the CLI overrides shown in the README.
+# This file serves as documentation of a typical experiment setup.
+
+# Step 1: SFT
+# python scripts/train.py \
+#   loss=sft model=llama \
+#   model.name_or_path=meta-llama/Meta-Llama-3-8B \
+#   train_datasets=[ultrabin] test_datasets=[ultrabin] \
+#   exp_name=llama3_sft \
+#   lr=5e-6 n_epochs=1 \
+#   model.batch_size=32 model.max_length=1250
+
+# Step 2: DPO alignment
+# python scripts/train.py \
+#   loss=dpo model=llama \
+#   model.name_or_path=meta-llama/Meta-Llama-3-8B \
+#   model.load_from=outputs/llama3_sft/FINAL \
+#   train_datasets=[ultrabin] test_datasets=[ultrabin] \
+#   exp_name=llama3_dpo \
+#   loss.beta=0.1 lr=5e-7 n_epochs=1
+
+# Alternative alignment methods:
+# loss=kto   -> KTO with binary feedback (no paired preferences needed)
+# loss=grpo  -> GRPO with group-relative advantages
+# loss=simpo -> SimPO without reference model
+# loss=cdpo  -> Conservative DPO for noisy labels
+# loss=ipo   -> IPO with squared loss
+# loss=slic  -> SLiC with hinge calibration

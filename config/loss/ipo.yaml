@@ -1,0 +1,8 @@
+# Identity Preference Optimization (Azar et al., 2023)
+
+# Temperature parameter; lower values = less reliance on reference model
+tau: 0.1
+
+trainer: IPOTrainer
+dataloader: PairedPreferenceDataLoader
+sync_reference: false
